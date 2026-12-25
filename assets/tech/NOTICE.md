@@ -1,0 +1,3 @@
+# Technology logo sources
+
+Brand icons are adapted into local pastel tiles from [Devicon (MIT)](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6) and [Simple Icons (CC0 1.0)](https://github.com/simple-icons/simple-icons/tree/0af835e2949a9222965522780e5e0810d3c53382) (Excel, Power BI and Tableau). See the accompanying upstream license files. Product names and trademarks belong to their respective owners; these images identify technologies, not affiliations or endorsements. SQL, artificial intelligence, machine learning, LLMs, RAG, agents and embeddings use original illustrative symbols rather than a vendor logo.
