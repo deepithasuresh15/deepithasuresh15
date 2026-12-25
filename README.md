@@ -8,17 +8,13 @@
   <h1>Deepitha Suresh</h1>
   <p><b>B.E. Computer Science &amp; Engineering (Data Science) · 2026 Graduate</b></p>
   <p>AI/GenAI &amp; ML aspirant · Data Analytics · Bengaluru, India</p>
-  <p>
-    <a href="https://github.com/deepithasuresh15?tab=followers"><img src="https://img.shields.io/github/followers/deepithasuresh15?label=Followers&amp;style=flat-square&amp;color=A8D6F5&amp;labelColor=26343D" alt="GitHub followers"></a>
-    <a href="https://github.com/deepithasuresh15?tab=repositories"><img src="https://img.shields.io/github/stars/deepithasuresh15?affiliations=OWNER&amp;label=Stars&amp;style=flat-square&amp;color=A8D6F5&amp;labelColor=26343D" alt="GitHub repository stars"></a>
-  </p>
 </div>
 
 ---
 
 <h2 align="center">About Me</h2>
 <p align="center">2026 graduate from SJB Institute of Technology, Bengaluru. Interested in entry-level AI and GenAI engineering, machine learning, and data analytics.</p>
-<p align="center"><b>Past internship experience:</b> Elevate Labs · ISRO URSC · Edutainer</p>
+<p align="center"><b>Past internship experience:</b> Elevate Labs · Edutainer</p>
 
 ---
 
