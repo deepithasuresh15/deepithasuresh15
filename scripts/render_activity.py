@@ -1,4 +1,4 @@
-"""Render a small pink SVG from actual public GitHub daily contributions.
+"""Render a small pastel-blue SVG from actual public GitHub daily contributions.
 
 Local use reads GitHub's public contribution calendar without a credential.
 GitHub Actions may supply its short-lived repo token for the official GraphQL API;
@@ -124,23 +124,23 @@ def render(days, counts):
     levels = sorted(set([0, maximum // 2, maximum] if maximum else [0, 1]))
     for value in levels:
         y = bottom - value * (bottom-top) / scale
-        grid.append(f'<path d="M{left},{y:.1f}H{right}" stroke="#E9B5D3" stroke-width="1" stroke-dasharray="4 6"/><text x="{left-12}" y="{y+4:.1f}" text-anchor="end" font-size="12" fill="#9B5C82">{value}</text>')
+        grid.append(f'<path d="M{left},{y:.1f}H{right}" stroke="#D1E5F0" stroke-width="1" stroke-dasharray="4 6"/><text x="{left-12}" y="{y+4:.1f}" text-anchor="end" font-size="12" fill="#55717F">{value}</text>')
     labels = []
     for i in sorted(set([0, 14, 29, 44, len(days)-1])):
         if i >= len(days): continue
         x, _ = points[i]
         anchor = "start" if i == 0 else "end" if i == len(days)-1 else "middle"
-        labels.append(f'<text x="{x:.1f}" y="267" font-size="11" text-anchor="{anchor}" fill="#9B5C82">{escape(days[i].strftime("%b %d"))}</text>')
-    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#FF69B4" stroke="#FFF4FA" stroke-width="1.5"><title>{escape(day.isoformat())}: {value} contributions</title></circle>' for (x,y),day,value in zip(points,days,vals) if value>0)
+        labels.append(f'<text x="{x:.1f}" y="267" font-size="11" text-anchor="{anchor}" fill="#55717F">{escape(days[i].strftime("%b %d"))}</text>')
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#72A9C8" stroke="#F5FAFF" stroke-width="1.5"><title>{escape(day.isoformat())}: {value} contributions</title></circle>' for (x,y),day,value in zip(points,days,vals) if value>0)
     period = f"{days[0].isoformat()} to {days[-1].isoformat()}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 302" role="img" aria-labelledby="title desc">
 <title id="title">Public GitHub contribution activity, last {len(days)} days</title><desc id="desc">{total} contributions on {active} active days, peak {maximum}; {period}. Actual public GitHub calendar values.</desc>
-<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EF93C4" stop-opacity=".7"/><stop offset="1" stop-color="#F8BBD0" stop-opacity=".12"/></linearGradient></defs>
-<rect x="1" y="1" width="958" height="300" rx="20" fill="#FFF4FA" stroke="#F8BBD0" stroke-width="2"/>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="31" y="37" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#67274F">Public contribution activity</text><text x="31" y="59" font-size="12" fill="#9B5C82">Last {len(days)} calendar days  ·  GitHub-reported public contributions</text>
-<g text-anchor="end"><text x="918" y="32" font-size="22" font-weight="700" fill="#B44E88">{total}</text><text x="918" y="50" font-size="10" fill="#9B5C82">CONTRIBUTIONS</text><text x="795" y="32" font-size="22" font-weight="700" fill="#B44E88">{active}</text><text x="795" y="50" font-size="10" fill="#9B5C82">ACTIVE DAYS</text></g>
-<path d="M31 77H929" stroke="#E9B5D3"/>{''.join(grid)}<path d="{area}" fill="url(#area)"/><path d="{line}" fill="none" stroke="#D4569E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{dots}{''.join(labels)}
-<text x="32" y="286" font-size="10" fill="#9B5C82">Source: public GitHub contribution calendar · Updated {days[-1].isoformat()}</text></g></svg>'''
+<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#A8D6F5" stop-opacity=".7"/><stop offset="1" stop-color="#C8E8FA" stop-opacity=".12"/></linearGradient></defs>
+<rect x="1" y="1" width="958" height="300" rx="20" fill="#F5FAFF" stroke="#C8E8FA" stroke-width="2"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="31" y="37" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#25343D">Public contribution activity</text><text x="31" y="59" font-size="12" fill="#55717F">Last {len(days)} calendar days  ·  GitHub-reported public contributions</text>
+<g text-anchor="end"><text x="918" y="32" font-size="22" font-weight="700" fill="#517B93">{total}</text><text x="918" y="50" font-size="10" fill="#55717F">CONTRIBUTIONS</text><text x="795" y="32" font-size="22" font-weight="700" fill="#517B93">{active}</text><text x="795" y="50" font-size="10" fill="#55717F">ACTIVE DAYS</text></g>
+<path d="M31 77H929" stroke="#D1E5F0"/>{''.join(grid)}<path d="{area}" fill="url(#area)"/><path d="{line}" fill="none" stroke="#79AFCB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{dots}{''.join(labels)}
+<text x="32" y="286" font-size="10" fill="#55717F">Source: public GitHub contribution calendar · Updated {days[-1].isoformat()}</text></g></svg>'''
 
 
 def main():

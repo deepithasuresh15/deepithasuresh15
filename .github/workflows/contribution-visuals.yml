@@ -1,4 +1,4 @@
-name: Refresh pink contribution visuals
+name: Refresh pastel blue contribution visuals
 
 "on":
   workflow_dispatch:
@@ -37,8 +37,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-light.svg?palette=github-light&color_snake=#FF69B4&color_dots=#F7EAF1,#FAD8E8,#F8BBD0,#EF93C4,#D9569D
-            dist/snake-dark.svg?palette=github-dark&color_snake=#FFB6DF&color_dots=#2B1B31,#53314D,#8E5278,#D17DAE,#FFB6DF
+            dist/snake-light.svg?palette=github-light&color_snake=#76B0D1&color_dots=#EDF5FA,#D9EAF5,#BEE0F3,#8ABFD9,#629DBB
+            dist/snake-dark.svg?palette=github-dark&color_snake=#C8E8FA&color_dots=#232B32,#3A4D58,#567F94,#88BDD9,#C8E8FA
 
       - name: Render public contribution activity graph
         continue-on-error: true
