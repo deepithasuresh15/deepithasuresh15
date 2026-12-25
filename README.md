@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-ice-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-ice-light.svg">
-    <img src="assets/banner-ice-light.svg" width="100%" alt="Pink Code with curiosity banner — AI, Data and Engineering">
+    <img src="assets/banner-ice-light.svg" width="100%" alt="Pastel blue and charcoal banner - AI, Data and Engineering">
   </picture>
 
   <h1>Deepitha Suresh</h1>
@@ -23,7 +23,7 @@
 ---
 
 <h2 align="center">Tech Toolbox</h2>
-<p align="center">Tools and technologies I've worked with through coursework, internships and projects — continuing to grow my skills.</p>
+<p align="center">Tools used through coursework, past internships and portfolio projects.</p>
 
 <p align="center"><b>AI, machine learning &amp; data science</b></p>
 <p align="center">
