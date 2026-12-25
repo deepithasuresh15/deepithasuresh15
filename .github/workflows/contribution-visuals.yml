@@ -1,0 +1,76 @@
+name: Refresh pink contribution visuals
+
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contribution-visuals.yml'
+      - 'scripts/render_activity.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-contribution-visuals
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository == 'deepithasuresh15/deepithasuresh15'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Official GitHub checkout v7.0.1, pinned to the verified release commit.
+      - name: Check out profile source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      # Platane/snk v3.5.0 SVG-only action, pinned to its verified release commit.
+      # Uses the built-in job token; no personal token or external secret is required.
+      - name: Generate light and dark contribution snakes
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?palette=github-light&color_snake=#FF69B4&color_dots=#F7EAF1,#FAD8E8,#F8BBD0,#EF93C4,#D9569D
+            dist/snake-dark.svg?palette=github-dark&color_snake=#FFB6DF&color_dots=#2B1B31,#53314D,#8E5278,#D17DAE,#FFB6DF
+
+      - name: Render public contribution activity graph
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 scripts/render_activity.py --username "$PROFILE_USER" --output dist/activity-graph.svg
+
+      - name: Publish generated visual assets to output branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/profile-visual-output"
+          if git ls-remote --exit-code --heads origin refs/heads/output >/dev/null; then
+            git fetch --no-tags origin refs/heads/output:refs/remotes/origin/output
+            git worktree add -B output "$out" origin/output
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git worktree add --detach "$out" HEAD
+            git -C "$out" switch --orphan output
+          fi
+          cp -- dist/snake-light.svg dist/snake-dark.svg "$out/"
+          git -C "$out" add -- snake-light.svg snake-dark.svg
+          if [ -f dist/activity-graph.svg ]; then
+            cp -- dist/activity-graph.svg "$out/"
+            git -C "$out" add -- activity-graph.svg
+          fi
+          if git -C "$out" diff --cached --quiet; then
+            echo "Contribution visuals are already up to date."
+            exit 0
+          fi
+          git -C "$out" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public contribution visuals'
+          # Normal push: no force, no changes to the main branch.
+          git -C "$out" push origin HEAD:refs/heads/output
